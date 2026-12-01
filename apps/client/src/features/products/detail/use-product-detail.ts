@@ -10,8 +10,12 @@ type DetailState =
   | { status: 'error' }
   | { status: 'ready'; product: ProductDetailDto };
 
+/** 400 = id con formato inválido (ParseUUIDPipe): para el usuario es un producto que no existe. */
+const NOT_FOUND_STATUSES = new Set([400, 404]);
+
 function failureOf(error: unknown): DetailState {
-  const notFound = isAxiosError(error) && error.response?.status === 404;
+  const status = isAxiosError(error) ? error.response?.status : undefined;
+  const notFound = status !== undefined && NOT_FOUND_STATUSES.has(status);
   return { status: notFound ? 'not-found' : 'error' };
 }
 

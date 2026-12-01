@@ -68,21 +68,30 @@ function VariantToggle({
   );
 }
 
+function variantRowsStatus(loading: boolean, error: boolean): string | null {
+  if (error) return 'No pudimos cargar las variantes.';
+  return loading ? 'Cargando variantes…' : null;
+}
+
 function VariantRows({
   parentId,
   columns,
   selection,
 }: Omit<RowProps, 'product'> & { parentId: string }) {
-  const { items, loading } = useProductList({ parentId, limit: MAX_VARIANTS });
+  const { items, loading, error } = useProductList({
+    parentId,
+    limit: MAX_VARIANTS,
+  });
 
-  if (loading && items.length === 0) {
+  const status = variantRowsStatus(loading && items.length === 0, error);
+  if (status) {
     return (
       <tr>
         <td
           colSpan={columns.length + 4}
           className={cn(cellClass, 'pl-24 text-muted-foreground')}
         >
-          Cargando variantes…
+          {status}
         </td>
       </tr>
     );
@@ -112,7 +121,7 @@ function ProductRow({ product, columns, selection }: RowProps) {
       >
         <td className={cn(cellClass, 'w-12')}>
           <Checkbox
-            aria-label={`Seleccionar ${product.label}`}
+            aria-label={`Seleccionar ${product.label || product.sku}`}
             checked={selected}
             onCheckedChange={(checked) =>
               selection.toggle(product.id, checked === true)

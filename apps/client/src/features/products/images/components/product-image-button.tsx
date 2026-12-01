@@ -14,17 +14,18 @@ export function ProductImageButton({
   className,
 }: ProductImageButtonProps) {
   const { openImages, thumbnailOf } = useProductImagesContext();
+  const name = product.label || product.sku;
 
   return (
     <button
       type="button"
       onClick={() => openImages(product)}
-      aria-label={`Imágenes de ${product.label}`}
+      aria-label={`Imágenes de ${name}`}
       className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <ProductThumbnail
         url={thumbnailOf(product)}
-        label={product.label}
+        label={name}
         className={className}
       />
     </button>

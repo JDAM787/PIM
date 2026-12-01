@@ -32,7 +32,7 @@ export function ProductImagesSheet({
         <header className="border-b px-4 py-3 pr-14">
           <SheetTitle className="text-base">Imágenes</SheetTitle>
           <SheetDescription className="truncate">
-            {product?.label}
+            {product && (product.label || product.sku)}
           </SheetDescription>
         </header>
         {product && (

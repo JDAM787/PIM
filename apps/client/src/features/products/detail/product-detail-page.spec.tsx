@@ -1,5 +1,6 @@
 import type { ProductDetailDto, ProductListItemDto } from '@pim/dtos';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { AxiosError, AxiosHeaders } from 'axios';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
 import {
@@ -149,5 +150,37 @@ describe('ProductDetailPage', () => {
         'No pudimos cargar el producto. Intenta de nuevo.'
       )
     ).toBeTruthy();
+  });
+
+  it('un id inválido (400) se muestra como producto no encontrado', async () => {
+    const config = { headers: new AxiosHeaders() };
+    vi.mocked(getProduct).mockRejectedValue(
+      new AxiosError('bad', 'ERR', config, null, {
+        status: 400,
+        statusText: '',
+        headers: {},
+        config,
+        data: {},
+      })
+    );
+    renderAt('/products/no-es-uuid');
+
+    expect(
+      await screen.findByText('No encontramos este producto.')
+    ).toBeTruthy();
+  });
+
+  it('si fallan las variantes no sugiere un SKU ni ofrece el alta', async () => {
+    vi.mocked(listProducts).mockRejectedValue(new Error('boom'));
+    renderAt('/products/p1/variants');
+
+    expect(
+      await screen.findByText(/No pudimos cargar las variantes/)
+    ).toBeTruthy();
+    expect(screen.queryByText('Este producto no tiene variantes.')).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Añadir variante' })
+    ).toBeNull();
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy();
   });
 });

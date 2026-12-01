@@ -28,7 +28,7 @@ function VariantRow({ variant }: { variant: ProductListItemDto }) {
       >
         <ProductThumbnail
           url={variant.thumbnailUrl}
-          label={variant.label}
+          label={variant.label || variant.sku}
           className="h-10 w-10"
         />
         <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
@@ -60,6 +60,20 @@ function VariantList({ product, onVariantsChange }: VariantListProps) {
     list.reload();
     onVariantsChange();
   };
+
+  // Sin la lista no sabemos qué SKU sigue: mejor no ofrecer el alta que sugerir uno ocupado.
+  if (list.error) {
+    return (
+      <div className="flex flex-col items-center gap-4 pb-12">
+        <EmptyTab icon={Package} title="Variantes del producto">
+          No pudimos cargar las variantes. Intenta de nuevo.
+        </EmptyTab>
+        <Button variant="outline" className="h-11" onClick={list.reload}>
+          Reintentar
+        </Button>
+      </div>
+    );
+  }
 
   const addButton = (
     <Button className="h-11 gap-2" onClick={() => setDialogOpen(true)}>
