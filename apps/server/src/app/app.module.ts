@@ -4,9 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AccountsModule } from '../accounts/accounts.module';
 import { AuthModule } from '../auth/auth.module';
 import { databaseConfig } from '../config/database.config';
-import { AssetEntity } from '../entities/asset.entity';
-import { CategoryEntity } from '../entities/category.entity';
-import { ProductEntity } from '../entities/product.entity';
+import { ProductsModule } from '../products/products.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -21,9 +19,9 @@ import { AppService } from './app.service';
       inject: [ConfigService],
       useFactory: databaseConfig,
     }),
-    TypeOrmModule.forFeature([CategoryEntity, ProductEntity, AssetEntity]),
     AuthModule,
     AccountsModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

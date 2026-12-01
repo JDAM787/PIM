@@ -4,7 +4,7 @@ import axios from 'axios';
 import { supabase } from './supabase';
 
 /** Cliente HTTP del front. En dev, Vite redirige /api al server (ver vite.config.mts). */
-const api = axios.create({ baseURL: '/api' });
+export const api = axios.create({ baseURL: '/api' });
 
 api.interceptors.request.use(async (config) => {
   if (!supabase) return config;

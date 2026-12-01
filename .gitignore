@@ -13,10 +13,8 @@ vitest.config.*.timestamp*
 dist/
 coverage/
 
-# env files
+# env files: solo se versionan las plantillas .env.example
 .env
 .env.*
 !.env.example
-.env.local
-.env.example
 

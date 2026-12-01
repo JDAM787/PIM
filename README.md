@@ -26,6 +26,13 @@ npm run dev          # client en http://localhost:4200, server en http://localho
 
 En desarrollo el client llama a `/api` y Vite lo redirige al server, así que no hace falta configurar CORS ni URLs.
 
+### Supabase (base de datos, auth e imágenes)
+
+1. Copia `apps/server/.env.example` a `apps/server/.env` y `apps/client/.env.example` a `apps/client/.env.local`, y llena las claves de Supabase (Project Settings → API). La `SUPABASE_SERVICE_ROLE_KEY` va solo en el server.
+2. Ejecuta una vez `supabase/product-images.sql` en el SQL Editor de Supabase: crea el bucket público `product-images` y los índices del catálogo y la galería.
+
+Las imágenes no pasan por el server: el client pide un ticket firmado (`POST /api/accounts/:accountId/products/:productId/images/upload-url`), sube el archivo directo a Supabase Storage y luego lo registra en el producto.
+
 ## Scripts
 
 | Comando | Qué hace |

@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 
 import { AuditStamp } from './components/audit-stamp';
 import { CategoryChips } from './components/category-chips';
-import { ProductThumbnail } from './components/product-thumbnail';
 import { StatusBadge } from './components/status-badge';
+import { ProductImageButton } from './images/components/product-image-button';
 
 export type ProductColumnId =
   | 'thumbnail'
@@ -30,9 +30,7 @@ export const productColumns: ProductColumn[] = [
     header: 'Miniatura',
     hideable: true,
     className: 'w-24',
-    cell: (product) => (
-      <ProductThumbnail url={product.thumbnailUrl} label={product.label} />
-    ),
+    cell: (product) => <ProductImageButton product={product} />,
   },
   {
     id: 'label',

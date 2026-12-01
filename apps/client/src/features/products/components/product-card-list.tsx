@@ -1,19 +1,15 @@
 import type { ProductListItemDto } from '@pim/dtos';
 
 import { formatDateTime } from '../format-date-time';
+import { ProductImageButton } from '../images/components/product-image-button';
 import { CategoryChips } from './category-chips';
-import { ProductThumbnail } from './product-thumbnail';
 import { SkuChip } from './sku-chip';
 import { StatusBadge } from './status-badge';
 
 function ProductCard({ product }: { product: ProductListItemDto }) {
   return (
-    <article className="flex gap-3 border-b px-3 py-3">
-      <ProductThumbnail
-        url={product.thumbnailUrl}
-        label={product.label}
-        className="h-12 w-12"
-      />
+    <article className="flex items-start gap-3 border-b px-3 py-3">
+      <ProductImageButton product={product} className="h-12 w-12" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 text-sm font-medium">{product.label}</h3>

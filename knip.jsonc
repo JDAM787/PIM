@@ -23,7 +23,10 @@
   "webpack": false,
   // Primitivas de shadcn/ui: se vendorizan completas, no todas sus partes se usan siempre.
   "ignoreIssues": {
-    "apps/client/src/components/ui/**": ["exports", "types"]
+    "apps/client/src/components/ui/**": ["exports", "types"],
+    // Los enums de las entidades reflejan enums de Postgres: TypeORM usa todos sus
+    // miembros en tiempo de ejecución (`@Column({ enum })`) aunque el código no los nombre.
+    "apps/server/src/entities/**": ["enumMembers"]
   },
   "ignoreDependencies": [
     // Peer deps de @nx/eslint-plugin (flat/typescript, flat/react).

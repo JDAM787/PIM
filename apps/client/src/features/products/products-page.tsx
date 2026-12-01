@@ -15,6 +15,7 @@ import { ProductCardList } from './components/product-card-list';
 import { ProductsToolbar } from './components/products-toolbar';
 import { ProductTable } from './components/product-table';
 import { type ProductsView, useProductsView } from './hooks/use-products-view';
+import { ProductImagesProvider } from './images/product-images-context';
 
 /** Breakpoint `lg` de Tailwind: a partir de aquí, tabla + panel lateral. */
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -87,41 +88,43 @@ export function ProductsPage() {
   const closeFilters = () => setFiltersOpen(false);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <WorkspaceTabs title="Todos los productos" />
-      <div className="flex min-h-0 flex-1 flex-col bg-card/40">
-        <h1 className="sr-only">Productos</h1>
-        <ProductsToolbar
-          view={view}
-          filtersOpen={filtersOpen}
-          onToggleFilters={() => setFiltersOpen(!filtersOpen)}
-        />
-        <div className="flex min-h-0 flex-1 gap-3 px-0 pb-0 sm:px-3 sm:pb-3">
-          <section
-            aria-label="Listado de productos"
-            className="min-h-0 min-w-0 flex-1 overflow-auto border-t bg-card sm:rounded-lg sm:border sm:shadow-sm"
-          >
-            <ProductList view={view} isDesktop={isDesktop} />
-          </section>
-          {isDesktop && filtersOpen && (
-            <aside
-              aria-label="Filtros"
-              className="w-80 shrink-0 overflow-hidden rounded-lg border bg-card shadow-sm xl:w-96"
+    <ProductImagesProvider>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <WorkspaceTabs title="Todos los productos" />
+        <div className="flex min-h-0 flex-1 flex-col bg-card/40">
+          <h1 className="sr-only">Productos</h1>
+          <ProductsToolbar
+            view={view}
+            filtersOpen={filtersOpen}
+            onToggleFilters={() => setFiltersOpen(!filtersOpen)}
+          />
+          <div className="flex min-h-0 flex-1 gap-3 px-0 pb-0 sm:px-3 sm:pb-3">
+            <section
+              aria-label="Listado de productos"
+              className="min-h-0 min-w-0 flex-1 overflow-auto border-t bg-card sm:rounded-lg sm:border sm:shadow-sm"
             >
-              <FilterPanel onClose={closeFilters} />
-            </aside>
-          )}
+              <ProductList view={view} isDesktop={isDesktop} />
+            </section>
+            {isDesktop && filtersOpen && (
+              <aside
+                aria-label="Filtros"
+                className="w-80 shrink-0 overflow-hidden rounded-lg border bg-card shadow-sm xl:w-96"
+              >
+                <FilterPanel onClose={closeFilters} />
+              </aside>
+            )}
+          </div>
         </div>
+        <Sheet open={!isDesktop && filtersOpen} onOpenChange={setFiltersOpen}>
+          <SheetContent hideClose className="p-0">
+            <SheetTitle className="sr-only">Filtros</SheetTitle>
+            <SheetDescription className="sr-only">
+              Construye filtros para el listado de productos
+            </SheetDescription>
+            <FilterPanel onClose={closeFilters} />
+          </SheetContent>
+        </Sheet>
       </div>
-      <Sheet open={!isDesktop && filtersOpen} onOpenChange={setFiltersOpen}>
-        <SheetContent hideClose className="p-0">
-          <SheetTitle className="sr-only">Filtros</SheetTitle>
-          <SheetDescription className="sr-only">
-            Construye filtros para el listado de productos
-          </SheetDescription>
-          <FilterPanel onClose={closeFilters} />
-        </SheetContent>
-      </Sheet>
-    </div>
+    </ProductImagesProvider>
   );
 }
