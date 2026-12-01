@@ -6,6 +6,7 @@ import { AuthModule } from '../auth/auth.module';
 import { AssetEntity } from '../entities/asset.entity';
 import { CategoryEntity } from '../entities/category.entity';
 import { ProductEntity } from '../entities/product.entity';
+import { OrphanImageSweeper } from './images/orphan-image-sweeper.service';
 import { ProductImageStorage } from './images/product-image-storage.service';
 import { ProductImagesController } from './images/product-images.controller';
 import { ProductImagesService } from './images/product-images.service';
@@ -19,6 +20,11 @@ import { ProductsService } from './products.service';
     AccountsModule,
   ],
   controllers: [ProductsController, ProductImagesController],
-  providers: [ProductsService, ProductImagesService, ProductImageStorage],
+  providers: [
+    ProductsService,
+    ProductImagesService,
+    ProductImageStorage,
+    OrphanImageSweeper,
+  ],
 })
 export class ProductsModule {}

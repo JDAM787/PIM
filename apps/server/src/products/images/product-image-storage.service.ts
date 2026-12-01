@@ -55,13 +55,15 @@ export class ProductImageStorage {
   }
 
   /**
-   * Borra el objeto. Un fallo solo deja un archivo huérfano en Storage, así que
-   * se registra y no se propaga: la fila de la base de datos ya se borró.
+   * Borra objetos. Un fallo solo deja archivos huérfanos en Storage (los recoge
+   * `OrphanImageSweeper`), así que se registra y no se propaga.
    */
-  async remove(path: string): Promise<void> {
-    const { error } = await this.bucket.remove([path]);
+  async remove(paths: string[]): Promise<void> {
+    const { error } = await this.bucket.remove(paths);
     if (error) {
-      this.logger.warn(`No se pudo borrar ${path}: ${error.message}`);
+      this.logger.warn(
+        `No se pudieron borrar ${paths.length} objetos: ${error.message}`
+      );
     }
   }
 }

@@ -26,6 +26,13 @@ export function ImageDropzone({
     if (!disabled) setDragging(true);
   };
 
+  // Pasar sobre el botón o el texto también dispara dragleave: solo se apaga al salir del recuadro.
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    setDragging(false);
+  };
+
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
@@ -35,7 +42,7 @@ export function ImageDropzone({
   return (
     <div
       onDragOver={handleDragOver}
-      onDragLeave={() => setDragging(false)}
+      onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
         'flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors',

@@ -212,7 +212,7 @@ export class ProductImagesService {
         };
       }
     );
-    await this.storage.remove(storagePath);
+    await this.storage.remove([storagePath]);
     return images;
   }
 

@@ -25,6 +25,10 @@ create unique index if not exists assets_one_main_per_product
 create index if not exists assets_product_position_idx
   on public.assets (product_id, position);
 
+-- Búsqueda de imágenes huérfanas (OrphanImageSweeper) y registro idempotente.
+create index if not exists assets_storage_path_idx
+  on public.assets (storage_path);
+
 -- Listado del catálogo con paginación por keyset (un índice por cada orden).
 create index if not exists products_account_updated_idx
   on public.products (account_id, updated_at desc, id desc);
