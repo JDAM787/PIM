@@ -3,6 +3,7 @@ import type { ProductListItemDto } from '@pim/dtos';
 import { formatDateTime } from '../format-date-time';
 import { ProductImageButton } from '../images/components/product-image-button';
 import { CategoryChips } from './category-chips';
+import { ProductLink } from './product-link';
 import { SkuChip } from './sku-chip';
 import { StatusBadge } from './status-badge';
 
@@ -12,7 +13,9 @@ function ProductCard({ product }: { product: ProductListItemDto }) {
       <ProductImageButton product={product} className="h-12 w-12" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 text-sm font-medium">{product.label}</h3>
+          <h3 className="line-clamp-2 text-sm font-medium">
+            <ProductLink product={product} />
+          </h3>
           <StatusBadge status={product.status} />
         </div>
         <div className="flex flex-wrap items-center gap-2">

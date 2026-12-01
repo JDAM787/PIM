@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { AuditStamp } from './components/audit-stamp';
 import { CategoryChips } from './components/category-chips';
+import { ProductLink } from './components/product-link';
 import { StatusBadge } from './components/status-badge';
 import { ProductImageButton } from './images/components/product-image-button';
 
@@ -37,9 +38,7 @@ export const productColumns: ProductColumn[] = [
     header: 'Nombre',
     hideable: false,
     cell: (product) => (
-      <span className="block max-w-[24rem] truncate" title={product.label}>
-        {product.label}
-      </span>
+      <ProductLink product={product} className="block max-w-[24rem] truncate" />
     ),
   },
   {

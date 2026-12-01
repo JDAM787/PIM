@@ -27,6 +27,12 @@ const ProductsPage = lazy(() =>
   }))
 );
 
+const ProductDetailPage = lazy(() =>
+  import('@/features/products/detail/product-detail-page').then((module) => ({
+    default: module.ProductDetailPage,
+  }))
+);
+
 export function App() {
   return (
     <Suspense fallback={null}>
@@ -35,6 +41,11 @@ export function App() {
         <Route path="/signup" element={<SignupPage />} />
         <Route element={<AppShell />}>
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:productId" element={<ProductDetailPage />} />
+          <Route
+            path="/products/:productId/:tab"
+            element={<ProductDetailPage />}
+          />
         </Route>
         <Route path="*" element={<HomePage />} />
       </Routes>

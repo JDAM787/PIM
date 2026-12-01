@@ -30,11 +30,13 @@ export interface ProductListRow {
  * El catálogo muestra dos estados: solo lo publicado cuenta como completado;
  * borrador, en revisión y archivado se ven como borrador.
  */
-function toListStatus(status: DbProductStatus): ProductStatus {
+export function toListStatus(status: DbProductStatus): ProductStatus {
   return status === DbProductStatus.PUBLISHED ? 'completed' : 'draft';
 }
 
-function toLevel(row: ProductListRow): ProductLevel {
+export function toLevel(
+  row: Pick<ProductListRow, 'parent_id' | 'variant_count'>
+): ProductLevel {
   if (row.parent_id) return 'variant';
   return row.variant_count > 0 ? 'parent' : 'standalone';
 }
@@ -44,7 +46,9 @@ function initialsOf(name: string): string {
   return (first.charAt(0) + second.charAt(0)).toUpperCase() || 'U';
 }
 
-function toCreator(row: ProductListRow): UserSummaryDto | null {
+export function toCreator(
+  row: Pick<ProductListRow, 'creator_id' | 'creator_name' | 'creator_email'>
+): UserSummaryDto | null {
   if (!row.creator_id) return null;
   const name = row.creator_name ?? row.creator_email ?? 'Usuario';
   return { id: row.creator_id, name, initials: initialsOf(name) };

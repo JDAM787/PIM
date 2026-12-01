@@ -15,14 +15,12 @@ import { AccountMemberGuard } from '../../accounts/account-member.guard';
 import { Roles } from '../../accounts/roles.decorator';
 import { CurrentUser } from '../../auth/current-user.decorator';
 import { SupabaseAuthGuard } from '../../auth/supabase-auth.guard';
-import { MemberRole } from '../../entities/account-member.entity';
+import { EDITOR_ROLES } from '../editor-roles';
 import {
   ImageUploadRequestBody,
   RegisterProductImageBody,
 } from './product-image.bodies';
 import { ProductImagesService } from './product-images.service';
-
-const EDITOR_ROLES = [MemberRole.OWNER, MemberRole.ADMIN, MemberRole.EDITOR];
 
 /**
  * Galería de imágenes de un producto. El archivo nunca pasa por este server:

@@ -57,3 +57,36 @@ export interface ProductListResponseDto {
   total: number;
   nextCursor: string | null;
 }
+
+/** Límites de longitud compartidos por el formulario y la validación del server. */
+export const PRODUCT_SKU_MAX_LENGTH = 100;
+export const PRODUCT_LABEL_MAX_LENGTH = 255;
+
+/** Alta manual de un producto. Con `parentId` se crea como variante de ese producto. */
+export interface CreateProductDto {
+  sku: string;
+  label?: string;
+  parentId?: string;
+}
+
+/** Referencia corta a otro producto (p. ej. el padre de una variante). */
+export interface ProductRefDto {
+  id: string;
+  sku: string;
+  label: string;
+}
+
+/** Ficha de un producto. Las fechas van en ISO 8601. */
+export interface ProductDetailDto {
+  id: string;
+  sku: string;
+  label: string;
+  thumbnailUrl: string | null;
+  status: ProductStatus;
+  level: ProductLevel;
+  parent: ProductRefDto | null;
+  variantCount: number;
+  modifiedAt: string;
+  createdAt: string;
+  createdBy: UserSummaryDto | null;
+}

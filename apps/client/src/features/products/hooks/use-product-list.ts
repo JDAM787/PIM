@@ -38,6 +38,7 @@ export function useProductList({
   limit,
 }: ListFilters) {
   const [state, setState] = useState<ProductListState>(initialState);
+  const [version, setVersion] = useState(0);
   const generation = useRef(0);
 
   useEffect(() => {
@@ -55,7 +56,7 @@ export function useProductList({
     return () => {
       generation.current += 1;
     };
-  }, [status, level, parentId, search, sort, limit]);
+  }, [status, level, parentId, search, sort, limit, version]);
 
   const appendPage = (page: ProductListResponseDto) => {
     setState((previous) => ({
@@ -88,5 +89,8 @@ export function useProductList({
       });
   };
 
-  return { ...state, loadMore };
+  /** Vuelve a pedir la primera página con los mismos filtros (p. ej. tras un alta). */
+  const reload = () => setVersion((current) => current + 1);
+
+  return { ...state, loadMore, reload };
 }

@@ -1,4 +1,6 @@
+import type { ProductDetailDto } from '@pim/dtos';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { WorkspaceTabs } from '@/components/layout/workspace-tabs';
 import { Button } from '@/components/ui/button';
@@ -14,6 +16,8 @@ import { FilterPanel } from './components/filter-panel';
 import { ProductCardList } from './components/product-card-list';
 import { ProductsToolbar } from './components/products-toolbar';
 import { ProductTable } from './components/product-table';
+import { CreateProductDialog } from './create/create-product-dialog';
+import type { CreateMode } from './create/use-create-product-form';
 import { type ProductsView, useProductsView } from './hooks/use-products-view';
 import { ProductImagesProvider } from './images/product-images-context';
 
@@ -86,6 +90,17 @@ export function ProductsPage() {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [filtersOpen, setFiltersOpen] = useState(isDesktop);
   const closeFilters = () => setFiltersOpen(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // "Añadir" abre la ficha nueva; "Añadir y crear otro" solo refresca el listado.
+  const handleCreated = (product: ProductDetailDto, mode: CreateMode) => {
+    if (mode === 'close') {
+      navigate(`/products/${product.id}`);
+      return;
+    }
+    view.list.reload();
+  };
 
   return (
     <ProductImagesProvider>
@@ -97,6 +112,7 @@ export function ProductsPage() {
             view={view}
             filtersOpen={filtersOpen}
             onToggleFilters={() => setFiltersOpen(!filtersOpen)}
+            onCreate={() => setCreateOpen(true)}
           />
           <div className="flex min-h-0 flex-1 gap-3 px-0 pb-0 sm:px-3 sm:pb-3">
             <section
@@ -124,6 +140,11 @@ export function ProductsPage() {
             <FilterPanel onClose={closeFilters} />
           </SheetContent>
         </Sheet>
+        <CreateProductDialog
+          open={createOpen}
+          onOpenChange={setCreateOpen}
+          onCreated={handleCreated}
+        />
       </div>
     </ProductImagesProvider>
   );
